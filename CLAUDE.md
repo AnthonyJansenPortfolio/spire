@@ -18,3 +18,5 @@ gotchas), then the top of `CHANGELOG.md`.
 - Until December 2026 this game lived in the `Portfolio` repo, under `spire/`.
 - Test with `node tools/smoke.js`. Check balance with `node tools/sim.js`
   instead of guessing.
+- The owner wants finished, tested updates released to `main` without being asked
+  each time.
