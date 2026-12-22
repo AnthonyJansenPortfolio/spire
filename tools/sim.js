@@ -1,6 +1,6 @@
 // Balance simulator. Plays full auto runs headlessly and prints the wave each run reached.
-// Usage: node spire/tools/sim.js [sector 0-4] [coins,coins,...] [runs per budget]
-// Example: node spire/tools/sim.js 0 0,100,500,2000,10000 3
+// Usage: node tools/sim.js [sector 0-4] [coins,coins,...] [runs per budget]
+// Example: node tools/sim.js 0 0,100,500,2000,10000 3
 // "coins" is how many Workshop coins are spent (greedily, cheapest first) before the run.
 // Needs Playwright (preinstalled in Claude Code cloud sessions: require('playwright')).
 const path = require('path');

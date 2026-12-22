@@ -1,6 +1,6 @@
 // Playthrough simulator. Plays the whole game on full auto: tries the next uncleared sector, banks and spends the coins, repeats.
 // Prints tries per clear (A1.2 = Ascension 1, sector 2), final boss fight length at 1x, and when every capped Workshop upgrade is maxed.
-// Usage: node spire/tools/campaign.js [last Ascension 0-5] [max runs] [playthroughs] [file with a SPIRE1: save code to start from]
+// Usage: node tools/campaign.js [last Ascension 0-5] [max runs] [playthroughs] [file with a SPIRE1: save code to start from]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const [, , asc = 0, max = 60, n = 3, file] = process.argv;

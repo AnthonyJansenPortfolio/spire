@@ -4,7 +4,7 @@ An original, ad-free incremental tower defense game for phones. A tower holds
 the center of a circle while shapes close in. You spend cash on upgrades during
 a run and coins on permanent Workshop upgrades between runs.
 
-- **Play:** https://anthonyjansenportfolio.github.io/Portfolio/spire/
+- **Play:** https://anthonyjansenportfolio.github.io/spire/
   (GitHub Pages, from `main`). On iPhone, open it in Safari, then
   Share → Add to Home Screen.
 - **Also published as a Claude artifact** (same `index.html`), which saves
@@ -29,19 +29,17 @@ version.
 | `tools/sim.js` | Balance simulator: plays full auto runs and prints the waves reached. |
 | `tools/campaign.js` | Playthrough simulator: plays the whole game, Ascensions included, and prints tries per sector. Can start from a save code. |
 
-The repo root also has `.nojekyll`, so Pages serves the files as they are.
-The rest of the repo is the owner's data science portfolio (notebooks); leave
-it alone.
+The repo also has `.nojekyll`, so Pages serves the files as they are.
 
 ## Releasing a change
 
-1. Edit `spire/index.html`.
+1. Edit `index.html`.
 2. Bump the version in **both** places to the same number:
-   `const VERSION='x.y.z'` near the top of the script, and `spire/version.json`.
+   `const VERSION='x.y.z'` near the top of the script, and `version.json`.
    Fixes bump the last number, new features bump the middle one.
 3. Add an entry at the top of `CHANGELOG.md`, written for the player.
-4. Run `node spire/tools/smoke.js`. Every line should say PASS.
-   If you changed balance, also run `node spire/tools/sim.js` (see Balance).
+4. Run `node tools/smoke.js`. Every line should say PASS.
+   If you changed balance, also run `node tools/sim.js` (see Balance).
 5. Commit and push to `main`. Pages rebuilds in about a minute. Installed
    copies notice the new `version.json` and show a "Tap to update" button.
 6. If the Claude artifact should match, republish `index.html` and
@@ -122,7 +120,7 @@ headers, in this order:
 - `save.asc` is the chosen tier, `save.ascMax` the highest open one, `run.asc` the tier of the current run. `tier(t)` returns the `sb` and `clr` of a tier: tier 0 is `save` itself, the others live in `save.at[t]`.
 - Twists check the tier: elites (`e.el`), Rush and boss pairs in `spawn` and `startWave`, Splitters in `kill`, the called-in boss in `finPhase`, Fury in `step`.
 - Weapon picks stay at one every 3 waves. The owner turned down more frequent picks because they break the flow.
-- Balance with `node spire/tools/campaign.js 5 130 3 <save code file>`. On full auto with random picks, a tower that has just won clears a tier in roughly 10-25 runs for the first three and 25-40 or more for the last two, and maxes every capped upgrade by about run 35. A new save wins the normal game in about 12-14 runs.
+- Balance with `node tools/campaign.js 5 130 3 <save code file>`. On full auto with random picks, a tower that has just won clears a tier in roughly 10-25 runs for the first three and 25-40 or more for the last two, and maxes every capped upgrade by about run 35. A new save wins the normal game in about 12-14 runs.
 
 ## Art (0.20.0)
 
@@ -160,7 +158,7 @@ All difficulty knobs are in `K` (Run state section) plus the per-sector `hm`,
 `dm` and `cm`. Enemy health is `hpm(wave)`, damage `dmm(wave)`, cash
 `cashm(wave)`.
 
-Measure, don't guess: `node spire/tools/sim.js <sector> <coins,...> <runs>`
+Measure, don't guess: `node tools/sim.js <sector> <coins,...> <runs>`
 spends that many Workshop coins, plays on full auto with auto-abilities and
 random picks, and prints the waves reached. Measured in Nebula (0.16.0):
 

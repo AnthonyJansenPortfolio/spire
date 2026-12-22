@@ -1,6 +1,6 @@
 // Smoke test on the owner's iPhone 16 Pro screen (402×874 points), portrait and landscape: loads the game, plays a few seconds, takes a weapon pick,
 // opens and closes the pause and close dialogs, ends the run, and reports any page errors.
-// Usage: node spire/tools/smoke.js [screenshot folder]   (screenshots are skipped if no folder is given)
+// Usage: node tools/smoke.js [screenshot folder]   (screenshots are skipped if no folder is given)
 // Never point the screenshot folder inside the repo.
 const path = require('path');
 const { chromium } = require('playwright');
